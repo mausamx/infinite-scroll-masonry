@@ -1,46 +1,137 @@
-# Getting Started with Create React App
+# Pinterest-Style Infinite Scroll Gallery
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A responsive, infinite scroll masonry gallery built with React, featuring Pinterest-like design and smooth user experience.
 
-## Available Scripts
+## 🚀 Quick Start
 
-In the project directory, you can run:
+### Prerequisites
+- Node.js (v16 or higher)
+- npm or yarn
 
-### `npm start`
+### Installation
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+1. **Clone the repository**
+   ```bash
+   git clone <repository-url>
+   cd infinite-scroll-masonry-react
+   ```
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
 
-### `npm test`
+3. **Start the development server**
+   ```bash
+   npm start
+   ```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+4. **Open your browser**
+   Visit `http://localhost:3000`
 
-### `npm run build`
+## ✨ Features
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+- **📱 Responsive Design**: 2-7 columns based on screen size
+- **♾️ Infinite Scroll**: Smooth, never-ending content loading
+- **🎨 Pinterest-Style UI**: Clean, modern interface with hover effects
+- **⚡ Fast Performance**: Optimized with React Query and lazy loading
+- **📱 Mobile-First**: Touch-friendly design for all devices
+- **🎬 Media Support**: Images and videos with aspect ratio preservation
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## 🛠️ Tech Stack
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+- **React 19** - Functional components with hooks
+- **TypeScript** - Type safety and better development experience
+- **Tailwind CSS** - Utility-first styling
+- **React Router** - Client-side routing
+- **React Query** - Data fetching and caching
+- **Intersection Observer** - Smooth infinite scroll detection
 
-### `npm run eject`
+## 📁 Project Structure
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+```
+src/
+├── components/          # Reusable UI components
+│   ├── Gallery.tsx     # Main gallery component
+│   ├── MasonryGrid.tsx # Masonry layout implementation
+│   ├── MediaItem.tsx   # Individual media item card
+│   ├── MediaDetail.tsx # Detail view for individual items
+│   └── Skeleton.tsx    # Loading skeleton component
+├── hooks/              # Custom React hooks
+│   ├── useInfiniteScroll.ts
+│   └── useIntersectionObserver.ts
+├── services/           # API simulation
+│   └── mockData.ts
+├── types/              # TypeScript type definitions
+│   └── index.ts
+└── utils/              # Utility functions
+    └── index.ts
+```
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## 🎯 Key Features Explained
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+### Responsive Masonry Layout
+- **Mobile (2 columns)**: Optimized for touch interaction
+- **Tablet (3 columns)**: Balanced layout for medium screens
+- **Desktop (4-7 columns)**: Full Pinterest experience
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+### Infinite Scroll
+- Uses Intersection Observer for smooth detection
+- Loads 20 items per batch
+- No jarring transitions or layout shifts
 
-## Learn More
+### Data Management
+- React Query for efficient caching
+- Simulated API with realistic delays
+- Proper error handling and loading states
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## 🚀 Available Scripts
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+- `npm start` - Start development server
+- `npm build` - Build for production
+- `npm test` - Run tests
+- `npm eject` - Eject from Create React App
+
+## 📱 Responsive Breakpoints
+
+| Screen Size | Columns | Description |
+|-------------|---------|-------------|
+| < 640px | 2 | Mobile phones |
+| 640px - 768px | 2 | Large mobile |
+| 768px - 1024px | 3 | Tablets |
+| 1024px - 1280px | 4 | Small laptops |
+| 1280px - 1536px | 5 | Large laptops |
+| 1536px - 1920px | 6 | Desktops |
+| > 1920px | 7 | Large desktops |
+
+## 🎨 Customization
+
+### Adding New Media Types
+1. Update the `MediaItem` interface in `src/types/index.ts`
+2. Modify the `generateMockItem` function in `src/services/mockData.ts`
+3. Update the `MediaItem` component to handle the new type
+
+### Styling Changes
+- All styles use Tailwind CSS utility classes
+- Custom animations are defined in `src/index.css`
+- Responsive breakpoints can be adjusted in `src/components/Gallery.tsx`
+
+## 🔧 Development
+
+### Code Quality
+- TypeScript for type safety
+- ESLint for code linting
+- Modular component architecture
+- Custom hooks for reusable logic
+
+### Performance Optimizations
+- Lazy loading for images
+- Intersection Observer for efficient scroll detection
+- React Query for intelligent caching
+- Smooth animations with CSS transitions
+
+## 📄 License
+
+This project is created for educational purposes.
+
+---
